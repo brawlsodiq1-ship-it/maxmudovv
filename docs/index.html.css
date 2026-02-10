@@ -1,0 +1,68 @@
+:root { --gold: #d4af37; --emerald: #011a16; }
+body { font-family: 'Inter', sans-serif; background-color: #fcfcfc; scroll-behavior: smooth; overflow-x: hidden; }
+h1, h2, h3, .logo-font { font-family: 'Playfair Display', serif; }
+
+.gold-gradient {
+    background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero {
+    background: linear-gradient(rgba(1, 26, 22, 0.85), rgba(1, 26, 22, 0.95)), 
+                url('https://images.unsplash.com/photo-1616486341353-c583c4d4365c?q=80&w=2000');
+    background-size: cover; background-position: center;
+    min-height: 80vh; display: flex; align-items: center; padding-top: 80px;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+}
+
+.product-card {
+    background: white; border-radius: 25px; overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid #eee;
+}
+.product-card:hover { 
+    transform: translateY(-15px) scale(1.02); 
+    box-shadow: 0 40px 70px rgba(0,0,0,0.15); 
+}
+
+.img-overlay {
+    position: absolute; inset: 0; background: rgba(1, 26, 22, 0.9);
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: center; opacity: 0; transition: 0.5s;
+    transform: translateY(20px);
+}
+.product-card:hover .img-overlay { opacity: 1; transform: translateY(0); }
+
+.btn-lux {
+    background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+    color: white; padding: 12px 28px; border-radius: 12px;
+    font-weight: 700; font-size: 11px; letter-spacing: 1.5px;
+    transition: 0.3s; display: inline-block; text-align: center;
+    box-shadow: 0 10px 20px rgba(184, 134, 11, 0.3);
+}
+.btn-lux:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(184, 134, 11, 0.4); }
+
+.price-tag {
+    color: #d4af37; font-weight: 800; font-size: 1.25rem;
+}
+
+/* Maxsus animatsiya */
+@keyframes shine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+.shine-effect::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+    transform: skewX(-25deg); transition: 0.75s;
+}
+.product-card:hover .shine-effect::after { animation: shine 1s; }
